@@ -26,9 +26,19 @@ command -v hugo >/dev/null || { echo "error: hugo is not installed (see README.m
 SRC_SHA="$(git rev-parse --short HEAD)"
 SRC_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 
+# Build into a private temporary folder in the repository (the snap
+# build of Hugo cannot see /tmp), not public/: a running
+# `hugo server -D` can write draft pages into public/ during the deploy.
+BUILD_DIR="$(mktemp -d "$ROOT/.build.XXXXXX")"
+trap 'rm -rf "$BUILD_DIR"' EXIT
+
 echo "==> Building site from $SRC_BRANCH@$SRC_SHA"
-rm -rf public
-hugo --gc --minify --cleanDestinationDir
+hugo --gc --minify --destination "$BUILD_DIR"
+
+if [[ -e "$BUILD_DIR/projects" ]]; then
+  echo "error: the build contains draft pages (projects/); not deploying." >&2
+  exit 1
+fi
 
 # Set up a worktree for the gh-pages branch.
 git worktree prune
@@ -46,10 +56,10 @@ if [[ ! -d "$DEPLOY_DIR" ]]; then
   fi
 fi
 
-echo "==> Syncing public/ into $BRANCH"
+echo "==> Syncing the build into $BRANCH"
 # Remove everything except .git, then copy the fresh build.
 find "$DEPLOY_DIR" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-cp -a public/. "$DEPLOY_DIR/"
+cp -a "$BUILD_DIR"/. "$DEPLOY_DIR/"
 touch "$DEPLOY_DIR/.nojekyll"
 
 git -C "$DEPLOY_DIR" add --all

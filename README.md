@@ -165,7 +165,7 @@ scripts/deploy.sh --no-push  # build and commit locally only
 ```
 
 The script refuses to run with uncommitted changes, builds with `hugo --gc --minify`, copies
-`public/` into a `gh-pages` worktree at `.deploy/` and pushes it. Drafts are never published.
+a temporary build folder into a `gh-pages` worktree at `.deploy/` and pushes it. Drafts are never published.
 
 **One-time setup:** on GitHub, open *Settings → Pages → Build and deployment*, choose
 *Deploy from a branch* and select `gh-pages` / `(root)`.

@@ -5,3 +5,4 @@ resources/_gen/
 
 # Deploy worktree (gh-pages)
 .deploy/
+.build.*/
