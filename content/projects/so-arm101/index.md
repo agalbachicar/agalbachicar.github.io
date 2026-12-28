@@ -45,3 +45,30 @@ I will compare the success rates for different numbers of demonstrations.
 
 If the result agrees with the paper, the pre-trained policy is better when I have only a few demonstrations.
 When I have more demonstrations, the difference decreases.
+
+## Policy design: action sequences and position control
+
+Source: [Diffusion Policy: when one action is not enough]({{< relref "/posts/diffusion-policy" >}}).
+
+- **Use position actions.** The SO-ARM101 servos take joint position targets, and the paper shows that Diffusion Policy works better with position control than with velocity control.
+- **Keep the pauses.** I will not remove idle actions from the demonstrations when the task needs them. Action sequences make the policy robust to these pauses.
+- **Start with the CNN version.** The paper recommends it as the first attempt. I will try the transformer version only if the CNN version fails on a task with fast motions.
+- **Train the vision encoder end-to-end, or fine-tune it.** A frozen pre-trained encoder gives bad results in the paper.
+- **Measure the latency.** I will measure the inference time on my GPU with 10 DDIM steps, and compare it with the 0.1 s of the paper on an RTX 3080.
+- **Start with the values of the paper.** The paper runs the policies at 10 Hz with images of 320 × 240 pixels, and an action horizon of 8 steps is the best for most tasks.
+
+## Experiment: Diffusion Policy against ACT on multimodal demonstrations
+
+Source: [Diffusion Policy: when one action is not enough]({{< relref "/posts/diffusion-policy" >}}), section "Diffusion Policy or ACT?".
+
+LeRobot has implementations of both ACT and Diffusion Policy, thus I can train both on the same dataset.
+The task has two correct strategies, for example a path around an obstacle on the left side or on the right side.
+I will record two datasets:
+
+1. A consistent dataset: all demonstrations use the left path.
+2. A multimodal dataset: half of the demonstrations use the left path, and half use the right path.
+
+For each dataset and each policy, I will measure the success rate, the inference time and the smoothness of the motion.
+I also want to see if a policy oscillates between the two paths.
+I expect that ACT and Diffusion Policy are almost equal on the consistent dataset.
+On the multimodal dataset, I expect that Diffusion Policy is better.
