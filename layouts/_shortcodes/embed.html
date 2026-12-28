@@ -1,0 +1,69 @@
+{{- /*
+  Embed an interactive app or an external page in an iframe.
+
+    {{< embed src="/apps/mass-spring/" title="Mass–spring–damper playground" height="560" caption="Drag the mass." >}}
+    {{< embed src="https://example.com/app" title="…" ratio="16/9" allow="fullscreen" >}}
+
+  Parameters:
+    src      required. "/apps/<name>/" for an app in the apps/ folder, another site path,
+             or a full URL. An app's files are published only when a rendered page embeds
+             it, so an app used only by drafts is left out of deploys.
+    title    required. Describes the frame for screen readers.
+    height   frame height in px (default 480). Ignored when ratio is set.
+    ratio    aspect ratio instead of a fixed height, e.g. "16/9" or "4/3".
+    caption  optional caption, Markdown allowed.
+    allow    optional permissions policy, e.g. "fullscreen; clipboard-write".
+    sandbox  "auto" (default): none for this site's own apps; restricted for external URLs
+             (scripts, forms and popups allowed, no navigating the blog page).
+             "none" disables it; any other value is used as is.
+    link     show an "Open … in a new tab" link under the frame (default true). It is also
+             the fallback for feed readers and email, which strip iframes.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $title := .Get "title" -}}
+{{- if not $src }}{{ errorf "embed shortcode: missing src in %s" .Position }}{{ end -}}
+{{- if not $title }}{{ errorf "embed shortcode: missing title in %s" .Position }}{{ end -}}
+{{- $u := urls.Parse $src -}}
+{{- $external := $u.IsAbs -}}
+{{- if not $external -}}
+  {{- with findRESubmatch `^/?apps/([^/]+)(/|$)` $u.Path 1 -}}
+    {{- /* Publish every file of apps/<name>/ (mounted at assets/apps/). */ -}}
+    {{- $name := index (index . 0) 1 -}}
+    {{- $files := resources.Match (printf "apps/%s/**" $name) -}}
+    {{- if not $files }}{{ errorf "embed shortcode: no app in apps/%s/ for src %q in %s" $name $src $.Position }}{{ end -}}
+    {{- range $files }}{{ $noop := .RelPermalink }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $external }}{{ $src = $src | relURL }}{{ end -}}
+
+{{- $sandbox := .Get "sandbox" | default "auto" -}}
+{{- if eq $sandbox "auto" -}}
+  {{- $sandbox = cond $external "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" "" -}}
+{{- else if eq $sandbox "none" -}}
+  {{- $sandbox = "" -}}
+{{- end -}}
+
+{{- $style := "" -}}
+{{- with .Get "ratio" -}}
+  {{- if not (findRE `^\d+(\.\d+)?\s*/\s*\d+(\.\d+)?$` .) }}{{ errorf "embed shortcode: ratio must look like 16/9, got %q in %s" . $.Position }}{{ end -}}
+  {{- $style = printf "aspect-ratio: %s" . -}}
+{{- else -}}
+  {{- $h := .Get "height" | default 480 | int -}}
+  {{- $style = printf "height: %dpx" $h -}}
+{{- end -}}
+
+{{- $link := ne (printf "%v" (.Get "link")) "false" -}}
+<figure class="app-embed">
+  <iframe src="{{ $src }}" title="{{ $title }}" style="{{ $style | safeCSS }}" loading="lazy"
+    {{- with $sandbox }} sandbox="{{ . }}"{{ end }}
+    {{- with .Get "allow" }} allow="{{ . }}"{{ end }}
+    {{- if $external }} referrerpolicy="strict-origin-when-cross-origin"{{ end }}></iframe>
+  {{- if or (.Get "caption") $link }}
+  <figcaption>
+    {{- with .Get "caption" }}{{ . | markdownify }}{{ end }}
+    {{- if $link }}
+    <a class="app-embed-link" href="{{ $src }}" target="_blank" rel="noopener">Open “{{ $title }}” in a new tab ↗</a>
+    {{- end }}
+  </figcaption>
+  {{- end }}
+</figure>

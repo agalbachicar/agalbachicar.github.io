@@ -90,11 +90,16 @@ summaryLength = 40
 
 # Make LICENSE, NOTICE and LICENSES/ readable by templates, so the
 # /licenses/ page shows them. They are not published as raw files.
+# apps/ is mounted the same way: the embed shortcode publishes an app's files
+# only when a rendered page embeds it, so apps used only by drafts never deploy.
 # Declaring a mount replaces the default for that root, so assets/ is repeated.
 [module]
   [[module.mounts]]
     source = "assets"
     target = "assets"
+  [[module.mounts]]
+    source = "apps"
+    target = "assets/apps"
   [[module.mounts]]
     source = "LICENSE"
     target = "assets/licenses/LICENSE.txt"

@@ -3,7 +3,7 @@ title: "Hello, world: what a post can contain"
 date: 2026-12-28T12:00:00+01:00
 draft: true
 tags: [meta, demo]
-summary: "A tour of everything a post supports: math, figures, self-hosted WebM clips, YouTube embeds and highlighted code."
+summary: "A tour of everything a post supports: math, figures, self-hosted WebM clips, YouTube embeds, interactive apps and highlighted code."
 toc: true
 ---
 
@@ -58,6 +58,21 @@ YouTube uses the site's `youtube` shortcode (privacy-friendly `youtube-nocookie.
 Vimeo uses Hugo's built-in `{{</* vimeo id="…" */>}}`.
 
 {{< youtube id="0RKpf3rK57I" title="Hugo in 100 Seconds" >}}
+
+## Interactive apps
+
+Apps are embedded with the `embed` shortcode. Your own apps live in
+`apps/<name>/` and are served at `/apps/<name>/`, but only once a published
+post embeds them: while this post is a draft, the app is not deployed. This one is plain
+HTML, CSS and JavaScript with no build step, so it follows the site's
+light and dark theme:
+
+{{< embed src="/apps/mass-spring/" title="Mass–spring–damper playground" height="560" caption="Drag the mass and let it go, then change $\zeta$ and $\omega_n$. The dashed curves are the envelope $\pm x_0 e^{-\zeta\omega_n t}$." >}}
+
+External pages work the same way with a full URL, e.g.
+`{{</* embed src="https://www.desmos.com/calculator/…" title="…" ratio="16/9" */>}}`.
+They are sandboxed so they cannot navigate away from the post. Pages that
+forbid framing show an empty box.
 
 ## Code
 

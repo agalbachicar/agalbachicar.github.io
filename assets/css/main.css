@@ -475,6 +475,18 @@ figcaption p { margin: 0; }
 }
 .prose div:has(> iframe) { margin-bottom: 1.25rem; border-radius: var(--radius); overflow: hidden; }
 
+/* Interactive app embeds (embed shortcode) */
+.app-embed iframe {
+  display: block;
+  width: 100%;
+  max-height: 85vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+.app-embed-link { display: inline-block; margin-top: 0.15rem; font-size: 0.85rem; }
+.app-embed figcaption p + .app-embed-link { margin-top: 0.35rem; }
+
 /* Math (KaTeX HTML rendered at build time) */
 .math-block {
   margin: 0 0 1.25rem;
