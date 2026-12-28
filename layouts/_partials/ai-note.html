@@ -1,0 +1,10 @@
+{{- /*
+  Disclosure shown at the top of a post when its front matter has
+  `aiAssisted: true`. Called with the page as context, in the post layout
+  and in the RSS feed.
+*/ -}}
+{{- if .Params.aiAssisted -}}
+<p class="ai-note">
+  <strong>Note:</strong> I used Claude, an AI assistant from Anthropic, to put my study notes into this post.
+</p>
+{{- end -}}

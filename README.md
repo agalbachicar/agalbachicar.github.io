@@ -33,6 +33,17 @@ Each post is a folder (a *page bundle*). Put its images and clips next to `index
 the folder name becomes the URL: `content/posts/my-post/` → `/posts/my-post/`.
 Set `draft: false` when it is ready.
 
+### Notes on a paper
+
+```sh
+hugo new --kind paper-notes posts/my-paper/
+```
+
+This creates a draft from `archetypes/paper-notes/`. Fill in the `paper` block of the front matter:
+the post then shows a box that credits the authors, links the paper and, if `cite.bib` is in the
+post's folder and `bibtex: "cite.bib"` is set, offers the BibTeX entry. The same credits go into the
+RSS feed. The build stops with an error if `title`, `authors`, `year` or `url` is missing.
+
 `content/posts/hello-world/` is a draft demo of everything below.
 
 ### Math (KaTeX)

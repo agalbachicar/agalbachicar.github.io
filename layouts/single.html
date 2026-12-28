@@ -17,6 +17,9 @@
     {{- end }}
   </header>
 
+  {{- partial "ai-note.html" . }}
+  {{- partial "paper.html" (dict "page" . "feed" false) }}
+
   {{- if and .Params.toc (gt (len .TableOfContents) 32) }}
   <details class="toc" open>
     <summary>Contents</summary>

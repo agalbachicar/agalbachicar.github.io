@@ -1,0 +1,55 @@
+{{- /*
+  Credits the paper that a post discusses. Reads the `paper` block of the
+  post's front matter:
+
+    paper:
+      title: "Paper title"                          # required
+      authors: "First Author, Second Author, et al." # required
+      authorsNote: "12 authors from 3 institutions"  # optional
+      year: 2024                                     # required
+      venue: "ICRA 2024"                             # optional
+      url: "https://arxiv.org/abs/..."               # required
+      links:                                         # optional
+        - name: "Project page"
+          url: "https://..."
+      license: "CC BY 4.0"                           # optional: the paper's license
+      bibtex: "cite.bib"                             # optional: file in the post's folder
+
+  Call with (dict "page" . "feed" false). With feed = true it renders a
+  version without <details>, for the RSS feed.
+*/ -}}
+{{- $page := .page -}}
+{{- $feed := .feed | default false -}}
+{{- with $page.Params.paper -}}
+{{- range slice "title" "authors" "year" "url" -}}
+  {{- if not (index $.page.Params.paper .) }}{{ errorf "paper.%s is missing in the front matter of %s" . $.page.File.Path }}{{ end -}}
+{{- end -}}
+{{- $bib := false -}}
+{{- with .bibtex -}}
+  {{- $bib = $page.Resources.Get . -}}
+  {{- if not $bib }}{{ errorf "paper.bibtex: %q not found in the folder of %s" . $page.File.Path }}{{ end -}}
+{{- end -}}
+<aside class="paper-card" aria-label="About the paper">
+  <p class="paper-kicker">Notes on the paper</p>
+  <p class="paper-title"><a href="{{ .url }}">{{ .title }}</a></p>
+  <p class="paper-authors">
+    {{- .authors }}{{ with .authorsNote }} ({{ . }}){{ end }} · {{ .year }}{{ with .venue }} · {{ . }}{{ end -}}
+  </p>
+  <p class="paper-links">
+    <a href="{{ .url }}">Paper</a>
+    {{- range .links }} · <a href="{{ .url }}">{{ .name }}</a>{{ end }}
+    {{- with $bib }} · <a href="{{ .RelPermalink }}" download>BibTeX</a>{{ end }}
+    {{- with .license }} · <span class="muted">Paper license: {{ . }}</span>{{ end }}
+  </p>
+  {{- if and $bib (not $feed) }}
+  <details class="paper-cite">
+    <summary>Cite the paper</summary>
+    <pre><code>{{ $bib.Content | strings.TrimSpace }}</code></pre>
+  </details>
+  {{- end }}
+  <p class="paper-credit">
+    The research, the data and the results in this post are the work of the authors of the paper.
+    This post gives my notes and my interpretation. If you find an error, it is my error.
+  </p>
+</aside>
+{{- end -}}
