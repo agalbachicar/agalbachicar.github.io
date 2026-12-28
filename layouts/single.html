@@ -34,8 +34,9 @@
   <footer class="post-footer">
     {{ partial "newsletter.html" . }}
     <nav class="post-nav" aria-label="More posts">
-      {{- with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}"><span class="muted small">← Newer</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
-      {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><span class="muted small">Older →</span>{{ .Title }}</a>{{ end }}
+      {{- /* In the default sort (newest first), .NextInSection is the newer post and .PrevInSection the older one. */}}
+      {{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><span class="muted small">← Newer</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><span class="muted small">Older →</span>{{ .Title }}</a>{{ end }}
     </nav>
   </footer>
 </article>
