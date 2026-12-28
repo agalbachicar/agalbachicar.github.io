@@ -1,0 +1,16 @@
+{{- /* Context: list of publications. Items: title, year; optional authors, venue, url, summary. */ -}}
+{{- with . }}
+<section class="home-section" id="publications">
+  <h2>Publications</h2>
+  <ol class="pub-list">
+    {{- range . }}
+    <li>
+      <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+      {{- with .authors }}<p class="muted">{{ . }}</p>{{ end }}
+      <p class="muted">{{ with .venue }}{{ . }} · {{ end }}{{ .year }}</p>
+      {{- with .summary }}<p class="pub-summary">{{ . }}</p>{{ end }}
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}

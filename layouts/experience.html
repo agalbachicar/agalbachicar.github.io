@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</header>
+
+{{ partial "timeline.html" (dict "title" "Work" "items" $p.experience "id" "work") }}
+{{ partial "publications.html" $p.publications }}
+{{ partial "timeline.html" (dict "title" "Teaching" "items" $p.teaching "id" "teaching") }}
+{{ partial "timeline.html" (dict "title" "Education" "items" $p.education "id" "education") }}
+{{ end }}

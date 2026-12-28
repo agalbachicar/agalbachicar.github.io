@@ -9,8 +9,6 @@ summaryLength = 40
   description = "Agustin Alba Chicar: engineering manager and roboticist. Notes on robotics, simulation, applied math and software."
   # Image used for social cards when a page does not define its own.
   images = ["images/agalbachicar.jpeg"]
-  # Number of posts listed on the home page.
-  homePosts = 5
   # Source repository, linked from the /licenses/ page.
   repo = "https://github.com/agalbachicar/agalbachicar.github.io"
 
@@ -40,6 +38,10 @@ summaryLength = 40
     name = "Home"
     pageRef = "/"
     weight = 10
+  [[menus.main]]
+    name = "Experience"
+    pageRef = "/experience"
+    weight = 15
   [[menus.main]]
     name = "Blog"
     pageRef = "/posts"
