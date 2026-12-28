@@ -72,3 +72,30 @@ For each dataset and each policy, I will measure the success rate, the inference
 I also want to see if a policy oscillates between the two paths.
 I expect that ACT and Diffusion Policy are almost equal on the consistent dataset.
 On the multimodal dataset, I expect that Diffusion Policy is better.
+
+## Teleoperation and ACT settings
+
+Source: [ACT and ALOHA: precise skills from low-cost hardware]({{< relref "/posts/act-aloha" >}}).
+
+The SO-ARM101 kit also uses a leader arm and a follower arm with joint-space mapping, as ALOHA does.
+Thus, many lessons of the paper apply directly:
+
+- **Record the leader positions as actions.** The difference between the leader target and the follower position contains the force that I apply. ACT uses the leader positions, not the follower positions.
+- **Use absolute joint targets.** The paper reports worse results with delta joint positions.
+- **Use a high control rate.** In the user study of the paper, teleoperation at 5 Hz took 62% more time than at 50 Hz. I will check the rate that my setup can keep with the cameras.
+- **Add a wrist camera.** ALOHA has a camera on each wrist, and fine tasks need the close view.
+- **Keep the CVAE.** Without it, the success rate with human data decreased from 35.3% to 2% in the paper.
+- **Start with the values of the paper:** chunk size 100 at 50 Hz (2 s), β = 10, and L1 loss. I will check the defaults of the LeRobot implementation against these values.
+
+## Experiment: chunk size and temporal ensembling
+
+Source: [ACT and ALOHA: precise skills from low-cost hardware]({{< relref "/posts/act-aloha" >}}), sections "Action chunking" and "Temporal ensembling".
+
+I want to repeat the chunk size ablation of the paper on one SO-ARM101 task:
+
+1. Train ACT with $k = 1, 10, 50, 100$ and $200$, without temporal ensembling.
+2. Train the best $k$ again with temporal ensembling and different values of $m$.
+3. During the tests, move the object after the start of the motion, to measure how fast the robot reacts.
+
+I expect that the success rate increases with $k$ up to an optimum.
+I also expect that temporal ensembling gives smoother motion, but slower reactions when $m$ is large.
