@@ -243,6 +243,14 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 3rem 0; }
 }
 .button:hover { background: var(--accent-strong); color: var(--bg); }
 
+.button-secondary {
+  background: var(--bg-elev);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+.button-secondary:hover { background: var(--accent-bg); color: var(--fg); border-color: var(--accent); }
+.button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
 .callout {
   padding: 0.9rem 1.1rem;
   border-left: 3px solid var(--accent);
@@ -315,6 +323,14 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 3rem 0; }
 }
 .timeline h3 { margin: 0; font-size: 1.05rem; }
 .timeline p { margin: 0; }
+.timeline .timeline-summary { margin-top: 0.4rem; font-size: 0.95rem; }
+
+.pub-list { list-style: none; padding: 0; margin: 0; }
+.pub-list li { padding-bottom: 1.25rem; }
+.pub-list h3 { margin: 0 0 0.2rem; font-size: 1.05rem; }
+.pub-list p { margin: 0; }
+.pub-list .pub-summary { margin-top: 0.4rem; font-size: 0.95rem; }
+
 .timeline-period {
   flex-shrink: 0;
   color: var(--fg-muted);
@@ -326,7 +342,45 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 3rem 0; }
 /* ==========================================================================
    Post lists
    ========================================================================== */
+.home-cards {
+  max-width: var(--wide);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow);
+}
+.card h2 { margin: 0 0 0.6rem; font-size: 1.35rem; }
+.card p { margin: 0 0 0.9rem; }
+.card-kicker {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.card .card-kicker { margin-bottom: 0.4rem; }
+.card .card-meta { color: var(--fg-muted); font-size: 0.9rem; margin-top: auto; }
+.card .button { align-self: flex-start; }
+
+.contact-panel {
+  max-width: var(--wide);
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--accent-bg);
+  border: 1px solid var(--border);
+}
+.contact-panel p { max-width: var(--measure); }
+
 .page-header { max-width: var(--measure); margin-bottom: 2rem; }
+.page-header + .home-section { margin-top: 1rem; }
 .year-group { max-width: var(--measure); }
 .year {
   font-family: var(--font-mono);

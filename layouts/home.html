@@ -30,27 +30,47 @@
   {{- end }}
 </section>
 
-{{- $posts := where site.RegularPages "Section" "posts" }}
-{{- with $posts }}
-<section class="home-section" id="writing">
-  <div class="section-head">
-    <h2>Latest writing</h2>
-    <a href="{{ "posts/" | relURL }}">All posts →</a>
-  </div>
-  {{ partial "post-list.html" (first (site.Params.homePosts | default 5) .) }}
+{{- $cards := $p.cards }}
+<section class="home-section home-cards" aria-label="Explore">
+  {{- with site.GetPage "/experience" }}
+  {{- $c := $cards.experience }}
+  <article class="card">
+    <p class="card-kicker">{{ $c.kicker }}</p>
+    <h2>{{ $c.title }}</h2>
+    <p>{{ $c.text }}</p>
+    <p class="card-meta">{{ len $p.experience }} positions · {{ len $p.publications }} publications</p>
+    <a class="button" href="{{ .RelPermalink }}">{{ $c.button }} →</a>
+  </article>
+  {{- end }}
+  {{- with site.GetPage "/posts" }}
+  {{- $c := $cards.blog }}
+  {{- $posts := .RegularPages }}
+  <article class="card">
+    <p class="card-kicker">{{ $c.kicker }}</p>
+    <h2>{{ $c.title }}</h2>
+    <p>{{ $c.text }}</p>
+    {{- with $posts }}
+    <p class="card-meta">{{ len . }} posts · latest on {{ (index . 0).Date | time.Format ":date_medium" }}</p>
+    {{- end }}
+    <a class="button" href="{{ .RelPermalink }}">{{ $c.button }} →</a>
+  </article>
+  {{- end }}
 </section>
-{{- end }}
 
-{{ partial "timeline.html" (dict "title" "Experience" "items" $p.experience "id" "experience") }}
-{{ partial "timeline.html" (dict "title" "Teaching" "items" $p.teaching "id" "teaching") }}
-{{ partial "timeline.html" (dict "title" "Education" "items" $p.education "id" "education") }}
-
-<section class="home-section" id="contact">
+<section class="home-section contact-panel" id="contact">
   <h2>Let's talk</h2>
   <p>{{ $p.contact }}</p>
-  {{- with site.Params.social.email }}
-  <p><a class="button" href="mailto:{{ . }}">{{ partial "icon.html" "mail" }} Send me an email</a></p>
-  {{- end }}
+  <div class="button-row">
+    {{- with site.Params.social.email }}
+    <a class="button" href="mailto:{{ . }}">{{ partial "icon.html" "mail" }} Email me</a>
+    {{- end }}
+    {{- with site.Params.social.linkedin }}
+    <a class="button button-secondary" href="{{ . }}" rel="me">{{ partial "icon.html" "linkedin" }} LinkedIn</a>
+    {{- end }}
+    {{- with site.Params.social.github }}
+    <a class="button button-secondary" href="{{ . }}" rel="me">{{ partial "icon.html" "github" }} GitHub</a>
+    {{- end }}
+  </div>
 </section>
 
 {{ partial "newsletter.html" . }}

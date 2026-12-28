@@ -3,7 +3,8 @@
 Personal site and tech blog of Agustin Alba Chicar, built with [Hugo](https://gohugo.io/)
 and served by GitHub Pages from the `gh-pages` branch.
 
-- **Home** (`/`): profile, latest posts, experience, teaching, education, contact.
+- **Home** (`/`): profile, intro cards for the Experience page and the blog, contact.
+- **Experience** (`/experience/`): work, publications, teaching and education.
 - **Blog** (`/posts/`): Markdown posts with math, figures, video clips and code.
 - **Feeds**: `/index.xml` (all posts, full content), `/posts/index.xml`, `/tags/<tag>/index.xml`.
 
@@ -151,7 +152,7 @@ Set `toc: true` in front matter for a table of contents.
 
 ## Editing the profile
 
-- Profile content (bio, skills, experience, teaching, education, contact): `data/profile.yaml`
+- Profile content (bio, skills, experience, publications, teaching, education, home cards, contact): `data/profile.yaml`
 - Site settings, social links, newsletter: `hugo.toml`
 - Photo: `assets/images/agalbachicar.jpeg`
 - Styles: `assets/css/main.css` (syntax colours in `assets/css/syntax.css`)
