@@ -1,0 +1,17 @@
+{{- /*
+  Self-hosted video clip with options:
+    {{< video src="clip.webm" caption="What you see" poster="poster.jpg" autoplay=true controls=false loop=true >}}
+  src and poster may be files in the post's folder, in assets/, in static/ (e.g. "/videos/x.webm"), or full URLs.
+*/ -}}
+{{- if not (.Get "src") }}{{ errorf "video shortcode: missing src in %s" .Position }}{{ end -}}
+{{- partial "video.html" (dict
+  "page" .Page
+  "src" (.Get "src")
+  "caption" (.Get "caption")
+  "poster" (.Get "poster")
+  "autoplay" (.Get "autoplay")
+  "controls" (.Get "controls")
+  "loop" (.Get "loop")
+  "muted" (.Get "muted")
+  "width" (.Get "width")
+) -}}

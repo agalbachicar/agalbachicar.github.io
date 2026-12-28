@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Hello, I'm</p>
+    <h1>{{ $p.name }}</h1>
+    <p class="lead">{{ $p.tagline }}</p>
+    {{- with $p.location }}
+    <p class="muted location">{{ partial "icon.html" "pin" }} {{ . }}</p>
+    {{- end }}
+    {{ partial "social.html" . }}
+  </div>
+  {{- with resources.Get $p.photo }}
+    {{- $img := .Fill "320x320 webp q85" }}
+    {{- $img2x := .Fill "640x640 webp q85" }}
+  <img class="hero-photo" src="{{ $img.RelPermalink }}" srcset="{{ $img.RelPermalink }} 1x, {{ $img2x.RelPermalink }} 2x" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Portrait of {{ $p.name }}">
+  {{- end }}
+</section>
+
+<section class="home-section" id="about">
+  <h2>About</h2>
+  {{- range $p.about }}
+  <p>{{ . }}</p>
+  {{- end }}
+  {{- with $p.lookingFor }}<p class="callout">{{ . }}</p>{{ end }}
+  {{- with $p.skills }}
+  <ul class="chips" aria-label="Technologies">
+    {{- range . }}<li>{{ . }}</li>{{ end }}
+  </ul>
+  {{- end }}
+</section>
+
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- with $posts }}
+<section class="home-section" id="writing">
+  <div class="section-head">
+    <h2>Latest writing</h2>
+    <a href="{{ "posts/" | relURL }}">All posts →</a>
+  </div>
+  {{ partial "post-list.html" (first (site.Params.homePosts | default 5) .) }}
+</section>
+{{- end }}
+
+{{ partial "timeline.html" (dict "title" "Experience" "items" $p.experience "id" "experience") }}
+{{ partial "timeline.html" (dict "title" "Teaching" "items" $p.teaching "id" "teaching") }}
+{{ partial "timeline.html" (dict "title" "Education" "items" $p.education "id" "education") }}
+
+<section class="home-section" id="contact">
+  <h2>Let's talk</h2>
+  <p>{{ $p.contact }}</p>
+  {{- with site.Params.social.email }}
+  <p><a class="button" href="mailto:{{ . }}">{{ partial "icon.html" "mail" }} Send me an email</a></p>
+  {{- end }}
+</section>
+
+{{ partial "newsletter.html" . }}
+{{ end }}

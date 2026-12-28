@@ -1,0 +1,63 @@
+agalbachicar.github.io
+Copyright 2026 Agustin Alba Chicar
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project includes third-party components that are distributed with the
+source repository and with the published website. Their copyright notices are
+listed below, and their full license texts are in the LICENSES/ directory.
+This file, LICENSE and LICENSES/ are reproduced on the website's
+"Licenses & credits" page (/licenses/), linked from every page's footer.
+
+-------------------------------------------------------------------------------
+KaTeX (stylesheet and fonts)
+-------------------------------------------------------------------------------
+Files:     static/katex/katex.min.css, static/katex/fonts/*.woff2
+           Also used: Hugo's built-in KaTeX engine renders the math markup
+           in posts at build time.
+Version:   0.19.4
+Source:    https://github.com/KaTeX/KaTeX
+License:   MIT, see LICENSES/KaTeX-MIT.txt (also static/katex/LICENSE)
+
+  Copyright (c) 2013-2020 Khan Academy and other contributors
+
+-------------------------------------------------------------------------------
+Lucide icons (mail, map-pin, rss, sun, moon)
+-------------------------------------------------------------------------------
+Files:     layouts/_partials/icon.html (SVG path data, adapted)
+Source:    https://github.com/lucide-icons/lucide
+License:   ISC; the "moon" and "rss" icons derive from Feather and are also
+           under MIT. See LICENSES/Lucide-ISC-and-Feather-MIT.txt
+
+  Copyright (c) 2026 Lucide Icons and Contributors
+  Copyright (c) 2013-present Cole Bemis (Feather)
+
+-------------------------------------------------------------------------------
+Chroma syntax-highlighting styles ("github" and "github-dark")
+-------------------------------------------------------------------------------
+Files:     assets/css/syntax.css (generated with `hugo gen chromastyles`)
+Source:    https://github.com/alecthomas/chroma
+License:   MIT, see LICENSES/Chroma-MIT.txt
+
+  Copyright (C) 2017 Alec Thomas
+
+-------------------------------------------------------------------------------
+Other components (listed for completeness; no notice required)
+-------------------------------------------------------------------------------
+Simple Icons (GitHub and LinkedIn logos)
+  Files:   layouts/_partials/icon.html (SVG path data)
+  Source:  https://github.com/simple-icons/simple-icons
+  License: CC0 1.0 Universal, see LICENSES/SimpleIcons-CC0-1.0.md
+  GitHub and LinkedIn are trademarks of their respective owners. The logos
+  are used only to link to the author's profiles; no endorsement is implied.
+
+Hugo
+  The static site generator used to build the site (Apache License 2.0,
+  https://github.com/gohugoio/hugo). No Hugo source code is part of this
+  repository. The published site contains output of Hugo's built-in
+  templates (Open Graph and Twitter card meta tags, the Vimeo embed).
+
+Embedded third-party media
+  Videos embedded from YouTube or Vimeo are streamed from those services and
+  are not part of this repository or of the published site. They remain
+  subject to their owners' rights and the services' terms.

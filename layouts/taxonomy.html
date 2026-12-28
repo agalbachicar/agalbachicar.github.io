@@ -1,0 +1,14 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+{{- with .Data.Terms.ByCount }}
+<ul class="chips chips-links">
+  {{- range . }}
+  <li><a href="{{ .Page.RelPermalink }}">#{{ .Term }} <span class="muted">{{ .Count }}</span></a></li>
+  {{- end }}
+</ul>
+{{- else }}
+<p class="muted">No tags yet.</p>
+{{- end }}
+{{ end }}

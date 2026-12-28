@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{- $repo := site.Params.repo }}
+{{- $branch := "master" }}
+<article class="post">
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  <div class="prose">
+    {{ .Content }}
+
+    {{- with $repo }}
+    <p>
+      The same files live in the
+      <a href="{{ . }}">source repository</a>:
+      <a href="{{ . }}/blob/{{ $branch }}/LICENSE"><code>LICENSE</code></a>,
+      <a href="{{ . }}/blob/{{ $branch }}/NOTICE"><code>NOTICE</code></a> and
+      <a href="{{ . }}/tree/{{ $branch }}/LICENSES"><code>LICENSES/</code></a>.
+    </p>
+    {{- end }}
+
+    <h2 id="notice">Third-party notices</h2>
+    {{- with resources.Get "licenses/NOTICE.txt" }}
+    <pre class="license-text">{{ .Content }}</pre>
+    {{- else }}{{ errorf "licenses.html: NOTICE not found (see module mounts in hugo.toml)" }}{{ end }}
+
+    <h2 id="third-party">Third-party license texts</h2>
+    {{- $files := resources.Match "licenses/third-party/*" }}
+    {{- if not $files }}{{ errorf "licenses.html: no files in LICENSES/ (see module mounts in hugo.toml)" }}{{ end }}
+    {{- range $files }}
+    {{- $name := path.Base .Name }}
+    <details class="license" id="{{ $name | anchorize }}">
+      <summary>{{ strings.TrimSuffix (path.Ext $name) $name }}</summary>
+      <pre class="license-text">{{ .Content }}</pre>
+    </details>
+    {{- end }}
+
+    <h2 id="license">Apache License 2.0</h2>
+    <details class="license">
+      <summary>Full text of the license for this website</summary>
+      {{- with resources.Get "licenses/LICENSE.txt" }}
+      <pre class="license-text">{{ .Content }}</pre>
+      {{- else }}{{ errorf "licenses.html: LICENSE not found (see module mounts in hugo.toml)" }}{{ end }}
+    </details>
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,67 @@
+name: Agustin Alba Chicar
+handle: agalbachicar
+photo: images/agalbachicar.jpeg
+tagline: Engineering manager & roboticist
+location: München, Germany
+
+about:
+  - >-
+    I'm a people-oriented technical manager experienced in the software
+    development industry, ranging from content delivery to robotics.
+    Data-driven professional, focused on people and building long-term
+    relationships across the globe.
+  - >-
+    I have experience in embedded systems, physics simulations and systems,
+    applied math models and some graphics. I have also worked with
+    middlewares, communication and services across different types of
+    devices and operating systems.
+
+lookingFor: >-
+  I'm always looking for interesting work in robotics, VR and applied science.
+
+skills:
+  - C++
+  - Python
+  - Java
+  - Android
+  - ROS
+  - Gazebo
+  - Linux
+  - Git
+  - CI/CD
+  - Simulation
+  - Machine learning
+
+experience:
+  - role: Manager, Project Lead and Developer
+    org: Ekumen
+    period: 2016 – present
+  - role: System Architect
+    org: Debmedia
+    period: 2015 – 2016
+  - role: Project Team Lead
+    org: Debtech
+    period: 2012 – 2015
+
+teaching:
+  - role: Teaching Assistant Professor in Probability and Statistics
+    org: Universidad Tecnológica Nacional
+    period: 2020 – 2021
+  - role: Teaching Assistant Professor in Financial Analytics
+    org: Universidad Torcuato Di Tella
+    period: 2020 – 2021
+  - role: Teaching Assistant Professor in Theory of Circuits II
+    org: Universidad Tecnológica Nacional
+    period: 2016 – 2021
+
+education:
+  - role: Master's Degree in Management and Data Analytics
+    org: Universidad Torcuato Di Tella
+    period: 2019 – 2021
+  - role: Electronic Engineer
+    org: Universidad Tecnológica Nacional, Buenos Aires
+    period: 2011 – 2018
+
+contact: >-
+  Have a great product and need a roboticist, data scientist, or just want to
+  have a chat? My inbox is always open.

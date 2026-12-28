@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {{ now.Year }} {{ site.Params.author }} · <a href="{{ "licenses/" | relURL }}">Licenses &amp; credits</a></p>
+    {{ partial "social.html" . }}
+  </div>
+</footer>
+<script>
+  document.querySelector(".theme-toggle").addEventListener("click", function () {
+    var root = document.documentElement;
+    var next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+</script>

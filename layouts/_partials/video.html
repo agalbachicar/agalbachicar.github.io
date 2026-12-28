@@ -1,0 +1,31 @@
+{{- /*
+  A self-hosted video clip.
+  Context: dict "page" "src" "caption" "poster" "autoplay" "controls" "loop" "muted" "width".
+  Autoplaying clips are always muted, as browsers require.
+*/ -}}
+{{- $src := .src -}}
+{{- with partial "resolve-resource.html" (dict "page" .page "dest" .src) }}{{ $src = .RelPermalink }}{{ end -}}
+{{- $poster := "" -}}
+{{- with .poster -}}
+  {{- $poster = . -}}
+  {{- with partial "resolve-resource.html" (dict "page" $.page "dest" .) }}{{ $poster = .RelPermalink }}{{ end -}}
+{{- end -}}
+{{- /* Flags may arrive as booleans or strings; controls, loop and muted default to on. */ -}}
+{{- $autoplay := eq (printf "%v" .autoplay) "true" -}}
+{{- $controls := ne (printf "%v" .controls) "false" -}}
+{{- $loop := ne (printf "%v" .loop) "false" -}}
+{{- $muted := or $autoplay (ne (printf "%v" .muted) "false") -}}
+{{- $ext := path.Ext $src | lower | strings.TrimPrefix "." -}}
+{{- $type := index (dict "webm" "video/webm" "mp4" "video/mp4" "ogv" "video/ogg" "mov" "video/quicktime") $ext -}}
+<figure class="media">
+  <video {{ if $controls }}controls {{ end }}{{ if $autoplay }}autoplay {{ end }}{{ if $loop }}loop {{ end }}{{ if $muted }}muted {{ end }}playsinline preload="metadata"
+    {{- with $poster }} poster="{{ . }}"{{ end }}
+    {{- with .width }} width="{{ . }}"{{ end }}
+    {{- with .caption }} aria-label="{{ . | plainify }}"{{ end }}>
+    <source src="{{ $src }}"{{ with $type }} type="{{ . }}"{{ end }}>
+    Your browser can't play this video. <a href="{{ $src }}">Download it</a>.
+  </video>
+  {{- with .caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

@@ -1,0 +1,14 @@
+{{- with site.Params.newsletter }}
+{{- if and .enabled .action }}
+<aside class="newsletter" aria-labelledby="newsletter-title">
+  <h2 id="newsletter-title">Newsletter</h2>
+  <p>{{ .text }}</p>
+  <form action="{{ .action }}" method="post" target="_blank" class="newsletter-form">
+    <label class="visually-hidden" for="newsletter-email">Email address</label>
+    <input id="newsletter-email" type="email" name="{{ .emailField | default "email" }}" placeholder="you@example.com" required autocomplete="email">
+    <button type="submit">Subscribe</button>
+  </form>
+  <p class="muted small">Prefer a feed reader? <a href="{{ "index.xml" | relURL }}">Subscribe via RSS</a>.</p>
+</aside>
+{{- end }}
+{{- end }}

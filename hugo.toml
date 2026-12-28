@@ -1,0 +1,106 @@
+baseURL = "https://agalbachicar.github.io/"
+locale = "en-US"
+title = "Agustin Alba Chicar"
+enableRobotsTXT = true
+summaryLength = 40
+
+[params]
+  author = "Agustin Alba Chicar"
+  description = "Agustin Alba Chicar: engineering manager and roboticist. Notes on robotics, simulation, applied math and software."
+  # Image used for social cards when a page does not define its own.
+  images = ["images/agalbachicar.jpeg"]
+  # Number of posts listed on the home page.
+  homePosts = 5
+  # Source repository, linked from the /licenses/ page.
+  repo = "https://github.com/agalbachicar/agalbachicar.github.io"
+
+  [params.social]
+    email = "ag.albachicar@gmail.com"
+    github = "https://github.com/agalbachicar"
+    linkedin = "https://www.linkedin.com/in/agustin-alba-chicar/"
+
+  # Newsletter signup form. Disabled until a provider is chosen.
+  # Set `action` to the provider's form POST URL (e.g. Buttondown or Kit),
+  # and `emailField` to the name of the email input the provider expects.
+  [params.newsletter]
+    enabled = false
+    action = ""
+    emailField = "email"
+    text = "Get new posts by email. No spam, unsubscribe anytime."
+
+[taxonomies]
+  tag = "tags"
+
+[permalinks]
+  [permalinks.page]
+    posts = "/posts/:contentbasename/"
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/posts"
+    weight = 20
+  [[menus.main]]
+    name = "Tags"
+    pageRef = "/tags"
+    weight = 30
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]
+  taxonomy = ["html"]
+  term = ["html", "rss"]
+
+[services.rss]
+  limit = 20
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [["\\[", "\\]"], ["$$", "$$"]]
+          inline = [["\\(", "\\)"], ["$", "$"]]
+    [markup.goldmark.parser]
+      # Lets the image render hook emit <figure> for images on their own line.
+      wrapStandAloneImageWithinParagraph = false
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[imaging]
+  resampleFilter = "lanczos"
+  [imaging.jpeg]
+    quality = 82
+  [imaging.webp]
+    quality = 82
+
+[sitemap]
+  changeFreq = "monthly"
+
+# Make LICENSE, NOTICE and LICENSES/ readable by templates, so the
+# /licenses/ page shows them. They are not published as raw files.
+# Declaring a mount replaces the default for that root, so assets/ is repeated.
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "LICENSE"
+    target = "assets/licenses/LICENSE.txt"
+  [[module.mounts]]
+    source = "NOTICE"
+    target = "assets/licenses/NOTICE.txt"
+  [[module.mounts]]
+    source = "LICENSES"
+    target = "assets/licenses/third-party"
