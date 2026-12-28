@@ -99,3 +99,30 @@ I want to repeat the chunk size ablation of the paper on one SO-ARM101 task:
 
 I expect that the success rate increases with $k$ up to an optimum.
 I also expect that temporal ensembling gives smoother motion, but slower reactions when $m$ is large.
+
+## Pre-trained generalist policies
+
+Source: [Octo: an open generalist policy that you can fine-tune]({{< relref "/posts/octo" >}}).
+
+- **A new action head for joint positions.** Octo pre-trains on delta end-effector actions, but the paper fine-tunes it to joint position control (Berkeley Pick-Up, 60%, and ALOHA, 80%). The SO-ARM101 uses joint positions, thus I need a new action head.
+- **Approximately 100 demonstrations.** The paper uses this number for all fine-tuning tasks, with 50k steps. It is a good first target for my datasets.
+- **Compute.** Fine-tuning Octo-Base takes approximately 5 hours on one A5000 with 24 GB. I must check if it fits in the memory of my GPU, or use Octo-Small (27M).
+- **Code.** Octo uses JAX. I must check if LeRobot supports it, or if I need the Octo repository and a conversion of my dataset.
+- **Wrist camera.** Octo did not use wrist cameras well. I will test the fine-tuning with and without the wrist camera.
+- **Proprioception.** The paper reports that proprioceptive inputs made the pre-trained policies worse. I will test the fine-tuning with and without the joint positions as input.
+- **Goal images.** Octo works better with goal images than with language. For a fixed task, a goal image is easy to record.
+
+## Experiment: Octo fine-tuning against a policy from scratch
+
+Source: [Octo: an open generalist policy that you can fine-tune]({{< relref "/posts/octo" >}}), section "Fine-tuning to new setups".
+
+This experiment is the Octo version of the "pre-trained policy against a policy from scratch" experiment above.
+The SO-ARM101 is not in the pre-training data, and it uses a new action space, thus it is similar to the Berkeley Pick-Up and Berkeley Coke tasks of the paper.
+
+1. Record approximately 100 demonstrations of one pick-and-place task.
+2. Fine-tune Octo-Small with a new joint-position action head.
+3. Train ACT and Diffusion Policy from scratch on the same data.
+4. Compare the success rates with 25, 50 and 100 demonstrations.
+
+The paper found that large transformers overfit when they train from scratch on 100 demonstrations, and that ResNet encoders are better in that case.
+I expect that Octo is better with few demonstrations, and that ACT gets closer when the number of demonstrations increases.
