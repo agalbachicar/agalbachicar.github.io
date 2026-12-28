@@ -91,6 +91,48 @@ Aim for a few MB per clip. Put longer videos on YouTube or Vimeo.
 {{< vimeo id="VIDEO_ID" >}}                          <!-- Hugo built-in -->
 ```
 
+### Interactive apps (iframes)
+
+Put your own app (plain HTML/JS, a WebAssembly build, a Vite `dist/`, a web game export…)
+in `apps/<name>/` with an `index.html`. It is served at `/apps/<name>/`. Embed it in a post:
+
+```md
+{{< embed src="/apps/mass-spring/" title="Mass–spring–damper playground" height="560" caption="Drag the mass." >}}
+```
+
+External pages work too, and are sandboxed so they can't navigate the blog page:
+
+```md
+{{< embed src="https://www.desmos.com/calculator/…" title="…" ratio="16/9" allow="fullscreen" >}}
+```
+
+| Parameter | Meaning |
+|---|---|
+| `src`, `title` | Required. Site path or full URL; a title for screen readers. |
+| `height` / `ratio` | Fixed height in px (default 480), or an aspect ratio like `16/9`. |
+| `caption` | Optional, Markdown and math allowed. |
+| `allow` | Permissions, e.g. `fullscreen; clipboard-write`. |
+| `sandbox` | `auto` (default: off for own apps, restricted for external URLs), `none`, or a custom value. |
+| `link` | `false` hides the "Open … in a new tab" link, which is also the fallback in RSS/email. |
+
+Notes:
+
+- **An app is deployed only when a published post embeds it.** The `embed` shortcode publishes
+  the app's files when the page using it is rendered, and drafts aren't rendered in deploys.
+  So an app used only by drafts stays private, and `hugo server -D` still shows it.
+  This is why apps live in `apps/` (mounted into Hugo's assets in `hugo.toml`) and not in
+  `static/`, which is always copied in full.
+- An app that no post embeds is never deployed. To link to an app from a post without an iframe,
+  embed it somewhere or move it to `static/`.
+- If an app's `index.html` loads files by URL at runtime (e.g. `fetch("data.json")`), those files
+  live in the same folder and are published along with it.
+- HTML files can't live in a post folder: Hugo treats them as pages and stops the build. Use `apps/`.
+- An app on this site can follow the blog's light/dark theme by reading
+  `window.parent.document.documentElement.dataset.theme` (see `apps/mass-spring/app.js`).
+- GitHub Pages can't send custom headers, so apps that need `SharedArrayBuffer` (threaded
+  WebAssembly) need a workaround such as `coi-serviceworker`, or a build without threads.
+- Sites that forbid being framed (`X-Frame-Options` / CSP `frame-ancestors`) show an empty box.
+
 ### Code
 
 Fenced code blocks with a language (`cpp`, `python`, …) are highlighted at build time.
