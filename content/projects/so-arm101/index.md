@@ -126,3 +126,25 @@ The SO-ARM101 is not in the pre-training data, and it uses a new action space, t
 
 The paper found that large transformers overfit when they train from scratch on 100 demonstrations, and that ResNet encoders are better in that case.
 I expect that Octo is better with few demonstrations, and that ACT gets closer when the number of demonstrations increases.
+
+## SmolVLA: the first VLA to test
+
+Source: [SmolVLA: a small VLA for low-cost robots]({{< relref "/posts/smolvla" >}}).
+
+- **The closest pre-training data.** SmolVLA pre-trains on community datasets of the SO-100. The SO-ARM101 has the same kinematics, thus SmolVLA is the best first VLA for my arm.
+- **Recording format.** Record my datasets with LeRobot, with a short, action-oriented task instruction. Name the cameras in the order of the paper: top, wrist and side.
+- **Dataset size.** The paper uses 50 demonstrations for each task: 10 for each of 5 start positions. This is a good template for my first datasets.
+- **Compute.** The model has 450M parameters and the VLM is frozen, thus fine-tuning must fit on my GPU. Measure the inference time on the GPU and on the CPU.
+- **Asynchronous inference.** Use it with ACT and Diffusion Policy too, because it works with any policy that predicts chunks. Calculate the minimum threshold from the measured inference time: $g \geq (\mathbb{E}[\ell_S] / \Delta t) / n$.
+
+## Experiment: synchronous against asynchronous inference
+
+Source: [SmolVLA: a small VLA for low-cost robots]({{< relref "/posts/smolvla" >}}), section "Asynchronous inference".
+
+1. Fine-tune SmolVLA on one pick-and-place task with 50 demonstrations.
+2. Run 10 trials each with $g = 0$ (synchronous), $g = 0.5$, $g = 0.7$ and $g = 1$.
+3. Record the success rate, the time for one task, and the number of cubes in 60 s.
+4. Run the policy server on the GPU computer and on a CPU, and compare.
+
+The paper found the same success rate and a 30% faster task with asynchronous inference.
+But the Sorting task became worse (70% to 50%), thus I will also test a longer task.
