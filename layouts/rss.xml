@@ -28,7 +28,7 @@
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{- end }}
     {{- range $pages }}
-    {{- $content := .Content | replaceRE `(href|src|poster)="/` (printf `${1}="%s/` $base) | replaceRE `(srcset="|, )/` (printf `${1}%s/` $base) | replaceRE `href="#` (printf `href="%s#` .Permalink) }}
+    {{- $content := printf "%s%s%s" (partial "ai-note.html" .) (partial "paper.html" (dict "page" . "feed" true)) .Content | replaceRE `(href|src|poster)="/` (printf `${1}="%s/` $base) | replaceRE `(srcset="|, )/` (printf `${1}%s/` $base) | replaceRE `href="#` (printf `href="%s#` .Permalink) }}
     <item>
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
