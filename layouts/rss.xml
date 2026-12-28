@@ -1,0 +1,45 @@
+{{- /*
+  Full-content RSS feed. Relative links and media URLs in the content are made
+  absolute so the feed works in readers and in RSS-to-email newsletter services.
+*/ -}}
+{{- $pages := slice -}}
+{{- if .IsHome -}}
+  {{- $pages = where site.RegularPages "Section" "posts" -}}
+{{- else -}}
+  {{- $pages = .RegularPages -}}
+{{- end -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 -}}{{- $pages = $pages | first $limit -}}{{- end -}}
+{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+{{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale }}</language>
+    <copyright>© {{ now.Year }} {{ site.Params.author }}</copyright>
+    {{- with $pages }}{{ with (index . 0).Lastmod }}
+    <lastBuildDate>{{ .Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}{{ end }}
+    {{- with .OutputFormats.Get "rss" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range $pages }}
+    {{- $content := .Content | replaceRE `(href|src|poster)="/` (printf `${1}="%s/` $base) | replaceRE `(srcset="|, )/` (printf `${1}%s/` $base) | replaceRE `href="#` (printf `href="%s#` .Permalink) }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <author>{{ with site.Params.social.email }}{{ . }} ({{ site.Params.author }}){{ end }}</author>
+      <guid>{{ .Permalink }}</guid>
+      {{- range .GetTerms "tags" }}
+      <category>{{ .Data.Term }}</category>
+      {{- end }}
+      <description>{{ $content | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

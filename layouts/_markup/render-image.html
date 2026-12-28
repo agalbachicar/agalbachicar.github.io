@@ -1,0 +1,59 @@
+{{- /*
+  Markdown images:
+    ![alt or caption](file.png "optional caption")
+    ![caption](clip.webm)                 -> <video>, see _partials/video.html
+  Standalone images become <figure>s with a caption (the title, else the alt text).
+  Page-bundle and assets/ images get a responsive WebP srcset.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $ext := path.Ext $u.Path | lower -}}
+{{- $caption := .Title | default .PlainText -}}
+{{- if in (slice ".webm" ".mp4" ".ogv" ".mov") $ext -}}
+  {{- partial "video.html" (dict "page" .Page "src" .Destination "caption" $caption) -}}
+{{- else -}}
+  {{- $src := .Destination -}}
+  {{- $srcset := "" -}}
+  {{- $width := 0 -}}
+  {{- $height := 0 -}}
+  {{- with partial "resolve-resource.html" (dict "page" .Page "dest" .Destination) -}}
+    {{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") .MediaType.SubType -}}
+      {{- $img := . -}}
+      {{- $parts := slice -}}
+      {{- $largest := "" -}}
+      {{- range slice 480 800 1200 1600 -}}
+        {{- if le . $img.Width -}}
+          {{- $r := $img.Resize (printf "%dx webp" .) -}}
+          {{- $parts = $parts | append (printf "%s %dw" $r.RelPermalink .) -}}
+          {{- $largest = $r -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if lt $img.Width 1600 -}}
+        {{- $r := $img.Resize (printf "%dx webp" $img.Width) -}}
+        {{- $parts = $parts | append (printf "%s %dw" $r.RelPermalink $img.Width) -}}
+        {{- $largest = $r -}}
+      {{- end -}}
+      {{- $srcset = delimit (uniq $parts) ", " -}}
+      {{- $src = $largest.RelPermalink -}}
+      {{- $width = $largest.Width -}}
+      {{- $height = $largest.Height -}}
+    {{- else -}}
+      {{- /* GIF, SVG, …: published as is. */ -}}
+      {{- $src = .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $img := printf `<img src="%s" alt="%s" loading="lazy" decoding="async"` ($src | htmlEscape) (.PlainText | htmlEscape) -}}
+  {{- with $srcset }}{{ $img = printf `%s srcset="%s" sizes="(min-width: 46rem) 44rem, 100vw"` $img . }}{{ end -}}
+  {{- if $width }}{{ $img = printf `%s width="%d"` $img $width }}{{ end -}}
+  {{- if $height }}{{ $img = printf `%s height="%d"` $img $height }}{{ end -}}
+  {{- $img = printf "%s>" $img -}}
+  {{- if .IsBlock -}}
+<figure>
+  {{ $img | safeHTML }}
+  {{- with $caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+  {{- else -}}
+    {{- $img | safeHTML -}}
+  {{- end -}}
+{{- end -}}

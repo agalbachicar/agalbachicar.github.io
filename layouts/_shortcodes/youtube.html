@@ -1,0 +1,17 @@
+{{- /*
+  Privacy-friendly YouTube embed (youtube-nocookie.com, lazy loaded).
+    {{< youtube id="VIDEO_ID" title="Video title" start=30 >}}   or   {{< youtube VIDEO_ID >}}
+*/ -}}
+{{- $id := .Get "id" | default (.Get 0) -}}
+{{- if not $id }}{{ errorf "youtube shortcode: missing id in %s" .Position }}{{ end -}}
+{{- $title := .Get "title" | default "YouTube video" -}}
+{{- $src := printf "https://www.youtube-nocookie.com/embed/%s" $id -}}
+{{- with .Get "start" }}{{ $src = printf "%s?start=%v" $src . }}{{ end -}}
+<figure class="embed">
+  <iframe src="{{ $src }}" title="{{ $title }}" loading="lazy" allowfullscreen
+    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

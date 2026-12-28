@@ -1,0 +1,19 @@
+<header class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a class="brand" href="{{ "/" | relURL }}">@{{ hugo.Data.profile.handle }}</a>
+    <ul class="nav-links">
+      {{- range site.Menus.main }}
+      {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+      {{- if and (eq .PageRef "/posts") (eq $.Section "posts") }}{{ $active = true }}{{ end }}
+      <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+      <li class="nav-rss"><a href="{{ "index.xml" | relURL }}" title="RSS feed" aria-label="RSS feed">{{ partial "icon.html" "rss" }}</a></li>
+      <li>
+        <button class="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+          <span class="icon-sun">{{ partial "icon.html" "sun" }}</span>
+          <span class="icon-moon">{{ partial "icon.html" "moon" }}</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,17 @@
+{{- /*
+  Resolve a Markdown destination to a Hugo resource.
+  Context: dict "page" "dest". Returns the resource, or nil for remote URLs
+  and for files that are neither page-bundle resources nor in assets/.
+*/ -}}
+{{- $res := "" -}}
+{{- $u := urls.Parse .dest -}}
+{{- if not $u.IsAbs -}}
+  {{- with .page.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
+    {{- $res = . -}}
+  {{- else -}}
+    {{- with resources.Get (strings.TrimPrefix "/" $u.Path) -}}
+      {{- $res = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $res -}}

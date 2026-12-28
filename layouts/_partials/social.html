@@ -1,0 +1,14 @@
+{{- with site.Params.social }}
+<ul class="social">
+  {{- with .email }}
+  <li><a href="mailto:{{ . }}" aria-label="Email" title="Email">{{ partial "icon.html" "mail" }}</a></li>
+  {{- end }}
+  {{- with .github }}
+  <li><a href="{{ . }}" aria-label="GitHub" title="GitHub" rel="me">{{ partial "icon.html" "github" }}</a></li>
+  {{- end }}
+  {{- with .linkedin }}
+  <li><a href="{{ . }}" aria-label="LinkedIn" title="LinkedIn" rel="me">{{ partial "icon.html" "linkedin" }}</a></li>
+  {{- end }}
+  <li><a href="{{ "index.xml" | relURL }}" aria-label="RSS feed" title="RSS feed">{{ partial "icon.html" "rss" }}</a></li>
+</ul>
+{{- end }}
