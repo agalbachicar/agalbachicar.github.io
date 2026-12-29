@@ -1,6 +1,6 @@
 ---
 title: "Diffusion Policy: when one action is not enough"
-date: 2026-12-20T12:00:00Z
+date: 2026-12-22
 draft: false
 tags: [physical-ai, paper-notes, imitation-learning, diffusion-models]
 summary: "My notes on Diffusion Policy. A regression policy averages the different ways to do a task. A diffusion model can keep all of them, and a robot can then select one."
