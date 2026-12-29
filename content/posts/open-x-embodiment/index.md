@@ -1,6 +1,6 @@
 ---
 title: "Open X-Embodiment: one dataset for many robots"
-date: 2026-12-20
+date: 2026-12-21
 draft: false
 tags: [physical-ai, paper-notes, datasets, robot-learning]
 summary: "My notes on the Open X-Embodiment paper. Many labs put their robot data together, and one model learns from all of it. Robots with little data get the most benefit."
