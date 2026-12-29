@@ -443,6 +443,27 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 3rem 0; }
   font-size: 0.9rem;
 }
 
+/* Correction to a published post (shortcodes/amendment.html). */
+.amendment {
+  margin: 1.2rem 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--fg-muted);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  font-size: 0.95rem;
+}
+.amendment p { margin: 0 0 0.4rem; }
+.amendment p:last-child { margin-bottom: 0; }
+.amendment-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+}
+.prose del { color: var(--fg-muted); }
+
 /* Credits box for posts about a paper (partials/paper.html). */
 .paper-card {
   margin-bottom: 2rem;

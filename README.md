@@ -47,6 +47,20 @@ RSS feed. The build stops with an error if `title`, `authors`, `year` or `url` i
 
 `content/posts/hello-world/` is a draft demo of everything below.
 
+### Corrections to a published post
+
+Do not change the text of a published post silently. Strike through the wrong words, explain the
+change in an `amendment` box, and set `lastmod` in the front matter to the same date (the post
+header then shows "updated …"):
+
+```markdown
+A sentence with ~~the wrong words~~.
+
+{{< amendment date="2026-12-29" >}}
+What changed, and why.
+{{< /amendment >}}
+```
+
 ### Math (KaTeX)
 
 ```md
