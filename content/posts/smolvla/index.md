@@ -1,6 +1,7 @@
 ---
 title: "SmolVLA: a small VLA for low-cost robots"
 date: 2026-12-23T18:00:00Z
+lastmod: 2026-12-29
 draft: false
 tags: [physical-ai, paper-notes, vla, so-arm101]
 summary: "My notes on SmolVLA. A 450M-parameter vision-language-action model learns from community data of low-cost arms, runs on consumer hardware, and is as good as VLAs that are approximately 7 times larger."
@@ -97,7 +98,13 @@ The paper does not describe this.
 For each chunk, the VLM runs once and the action expert runs 10 integration steps.
 The robot then executes the actions of the chunk.
 Thus, the action expert runs more often than the VLM, but both parts belong to the same prediction.
-A system with two separate control loops at different rates is a different design, for example GR00T N1.
+A system with two separate control loops at different rates is a different design, ~~for example GR00T N1~~.
+
+{{< amendment date="2026-12-29" >}}
+GR00T N1 was a wrong example, thus I crossed it out.
+Its [paper](https://arxiv.org/abs/2503.14734) gives two rates, 10 Hz for the VLM and 120 Hz for the actions, but it does not describe two separate control loops.
+In the [released code](https://github.com/NVIDIA/Isaac-GR00T/blob/n1-release/gr00t/model/gr00t_n1.py), one call runs the VLM once and then the action head, as in SmolVLA.
+{{< /amendment >}}
 
 ## The data: community datasets
 

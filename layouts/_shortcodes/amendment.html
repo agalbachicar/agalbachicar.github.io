@@ -1,0 +1,27 @@
+{{- /*
+  Marks a correction to a post that is already published.
+
+    A sentence with ~~the wrong words~~.
+
+    {{< amendment date="2026-12-29" >}}
+    What changed, and why. Markdown allowed.
+    {{< /amendment >}}
+
+  Keep the original words in the post and strike them through with ~~ ~~.
+  Also set `lastmod` in the front matter to the date of the newest amendment:
+  the post header then shows "updated <date>". The build fails if it is older.
+
+  Parameters:
+    date  required. The day of the correction, YYYY-MM-DD.
+*/ -}}
+{{- $date := .Get "date" -}}
+{{- if not $date }}{{ errorf "amendment shortcode: missing date in %s" .Position }}{{ else -}}
+{{- $d := time.AsTime $date -}}
+{{- if lt (.Page.Lastmod.Format "2006-01-02") ($d.Format "2006-01-02") -}}
+  {{- errorf "amendment shortcode: set lastmod to %s or later in the front matter of %s" $date .Page.File.Path -}}
+{{- end -}}
+<aside class="amendment" aria-label="Edit to this post">
+  <p class="amendment-label">Edit · <time datetime="{{ $d.Format "2006-01-02" }}">{{ $d.Format "January 2, 2006" }}</time></p>
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</aside>
+{{- end -}}
