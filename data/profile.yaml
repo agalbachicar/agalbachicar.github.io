@@ -100,6 +100,16 @@ publications:
       calculates the spectral power and applies the weighting curves. A student
       project at UTN FRBA for Theory of Circuits II and Electronic
       Measurements I.
+  - title: "A Quantamental Approach to Bitcoin Trading: Are We Swinging for the Fences?"
+    authors: Agustin Alba Chicar, Pablo Roccatagliata, Matías Zabaljauregui
+    venue: SSRN, paper 4148816
+    year: May 27, 2021
+    url: https://doi.org/10.2139/ssrn.4148816
+    summary: >-
+      A machine learning pipeline for Bitcoin trading, based on the book of
+      López de Prado. A momentum model gives the side of each bet, and a second
+      model estimates its size from financial, blockchain and social features.
+      The work also covers the backtests that compare the strategies.
 
 teaching:
   - role: Teaching Assistant Professor in Probability and Statistics
