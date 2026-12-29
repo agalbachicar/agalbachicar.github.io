@@ -1,6 +1,8 @@
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {{ now.Year }} {{ site.Params.author }} · <a href="{{ "licenses/" | relURL }}">Licenses &amp; credits</a></p>
+    <p>© {{ now.Year }} {{ site.Params.author }} · <a href="{{ "licenses/" | relURL }}">Licenses &amp; credits</a>
+      {{- with site.GetPage "/impressum" }} · <a href="{{ .RelPermalink }}">Impressum</a>{{ end }}
+      {{- with site.GetPage "/privacy" }} · <a href="{{ .RelPermalink }}">Privacy</a>{{ end }}</p>
     {{ partial "social.html" . }}
   </div>
 </footer>

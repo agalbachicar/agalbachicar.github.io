@@ -62,7 +62,7 @@
   <p>{{ $p.contact }}</p>
   <div class="button-row">
     {{- with site.Params.social.email }}
-    <a class="button" href="mailto:{{ . }}">{{ partial "icon.html" "mail" }} Email me</a>
+    <span class="contact-email">{{ partial "icon.html" "mail" }} {{ . }}</span>
     {{- end }}
     {{- with site.Params.social.linkedin }}
     <a class="button button-secondary" href="{{ . }}" rel="me">{{ partial "icon.html" "linkedin" }} LinkedIn</a>

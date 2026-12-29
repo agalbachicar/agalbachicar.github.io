@@ -1,7 +1,7 @@
 {{- with site.Params.social }}
 <ul class="social">
   {{- with .email }}
-  <li><a href="mailto:{{ . }}" aria-label="Email" title="Email">{{ partial "icon.html" "mail" }}</a></li>
+  <li><a href="{{ "/#contact" | relURL }}" aria-label="Email: {{ . }}" title="{{ . }}">{{ partial "icon.html" "mail" }}</a></li>
   {{- end }}
   {{- with .github }}
   <li><a href="{{ . }}" aria-label="GitHub" title="GitHub" rel="me">{{ partial "icon.html" "github" }}</a></li>

@@ -1,0 +1,7 @@
+{{- /*
+  Shows its content only while the newsletter is enabled in hugo.toml, so the privacy
+  policy always describes what the site really does. Call it with percent-sign
+  delimiters, not angle brackets, so that headings and lists inside it are rendered
+  as Markdown and appear in the table of contents.
+*/ -}}
+{{- if site.Params.newsletter.enabled }}{{ .Inner }}{{ end -}}

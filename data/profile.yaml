@@ -16,9 +16,6 @@ about:
     middlewares, communication and services across different types of
     devices and operating systems.
 
-lookingFor: >-
-  I'm always looking for interesting work in robotics, VR and applied science.
-
 skills:
   - C++
   - Python
@@ -143,5 +140,5 @@ cards:
     button: Read the blog
 
 contact: >-
-  Have a great product and need a roboticist, data scientist, or just want to
-  have a chat? My inbox is always open.
+  Want to talk about robotics, simulation or one of my posts? My inbox is
+  always open.
