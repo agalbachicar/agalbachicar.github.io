@@ -13,7 +13,8 @@ summaryLength = 40
   repo = "https://github.com/agalbachicar/agalbachicar.github.io"
 
   [params.social]
-    email = "ag.albachicar@gmail.com"
+    # Shown as plain text, never as a mailto: link, to keep address harvesters away.
+    email = "ag.albachicar [at] gmail [dot] com"
     github = "https://github.com/agalbachicar"
     linkedin = "https://www.linkedin.com/in/agustin-alba-chicar/"
 
