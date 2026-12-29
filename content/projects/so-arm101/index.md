@@ -148,3 +148,38 @@ Source: [SmolVLA: a small VLA for low-cost robots]({{< relref "/posts/smolvla" >
 
 The paper found the same success rate and a 30% faster task with asynchronous inference.
 But the Sorting task became worse (70% to 50%), thus I will also test a longer task.
+
+## GR00T: a larger VLA for the same arm
+
+Source: [GR00T N1: a data pyramid for humanoid robots]({{< relref "/posts/gr00t-n1" >}}), section "Can a small lab use it?".
+
+My first idea was that the architecture is too large for my setup. This is not correct: NVIDIA has an [official guide](https://huggingface.co/blog/nvidia/gr00t-n1-5-so101-tuning) for GR00T N1.5 on the SO-101.
+
+What I can use:
+
+- **The model.** The SO-101 is not in the pre-training data of N1.5, thus the guide trains it as a `new_embodiment`. I need two cameras (wrist and front) or one camera.
+- **My LeRobot datasets.** GR00T reads the LeRobot format. I must add a `modality.json` file.
+- **The synthetic data recipe.** Start with a few demonstrations, make more in simulation, and measure if they help on the real arm.
+
+What I cannot use, or must check:
+
+- **Pre-training.** It used approximately 50,000 H100 GPU hours.
+- **GPU memory.** Fine-tuning N1.5 needs approximately 25 GB with the default configuration. For N1.7, NVIDIA recommends 40 GB or more for fine-tuning, and 16 GB or more for inference. I must compare these values with my GPU.
+- **Version.** As of 2026-12-29, LeRobot supports only N1.7. N1.5 needs `lerobot==0.5.1`.
+- **Humanoid skills.** The skills for two arms and dexterous hands do not transfer directly to one arm with a gripper.
+
+SmolVLA stays my first VLA to test, because it is smaller and its pre-training data comes from the SO-100.
+
+## Experiment: synthetic demonstrations on a small arm
+
+Source: [GR00T N1: a data pyramid for humanoid robots]({{< relref "/posts/gr00t-n1" >}}), sections "Simulation" and "Generated video in post-training".
+
+1. Record 50 real demonstrations of one pick-and-place task.
+2. Make more demonstrations in simulation from a few teleoperated ones, with new object positions.
+3. Fine-tune the same policy with real data only, and with real and synthetic data in a 1:1 ratio.
+4. Compare the success rates with 10, 25 and 50 real demonstrations, with 20 trials or more for each.
+
+The paper found an increase of 4 to 9 points with generated video. With 20 trials, one trial is 5 points, thus I possibly need more trials to see the difference.
+
+I also want to check if fine-tuning removes skills.
+I will record demonstrations on one side of the table only, and then test the policy on the other side.
